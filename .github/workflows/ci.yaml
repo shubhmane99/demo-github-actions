@@ -48,3 +48,12 @@ jobs:
       # Step 6: Verify Docker Image
       - name: Check Docker Image
         run: docker images
+
+      - name: Run Docker Container
+        run: |
+          docker run -d -p 3000:3000 --name my-node-container node-ci-demo:${{ github.sha }}
+
+      - name: Test Docker Container
+        run: |
+          sleep 3
+          curl http://localhost:3000
